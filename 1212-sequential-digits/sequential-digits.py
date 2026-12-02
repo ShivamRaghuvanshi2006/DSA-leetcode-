@@ -1,12 +1,12 @@
 class Solution:
-    def sequentialDigits(self, low, high):
-        ans=[]
+    def sequentialDigits(self, low: int, high: int) -> list[int]:
+        res=[]
         for start in range(1,10):
             num=start
-            for nxt in range(start+1,10):
-                num=num*10+nxt
+            for d in range(start+1,10):
+                num=num*10+d
                 if low<=num<=high:
-                    ans.append(num)
+                    res.append(num)
                 if num>high:
                     break
-        return sorted(ans)
+        return sorted(res)
