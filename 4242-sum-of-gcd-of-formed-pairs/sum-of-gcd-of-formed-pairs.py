@@ -1,6 +1,6 @@
 import math
 class Solution:
-    def gcdSum(self, nums) -> int:
+    def gcdSum(self, nums: list[int]) -> int:
         mx=0
         pg=[]
         for v in nums:
