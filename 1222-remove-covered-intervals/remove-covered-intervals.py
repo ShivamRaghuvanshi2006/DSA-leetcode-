@@ -1,10 +1,10 @@
 class Solution:
-    def removeCoveredIntervals(self, intervals):
-        intervals.sort(key=lambda x:(x[0],-x[1]))
-        cnt=0
-        maxR=-1
-        for l,r in intervals:
-            if r>maxR:
-                cnt+=1
-                maxR=r
-        return cnt
+    def removeCoveredIntervals(self, intervals: list[list[int]]) -> int:
+        intervals.sort(key=lambda x: (x[0], -x[1]))
+        count = 0
+        max_end = -1
+        for _, e in intervals:
+            if e > max_end:
+                count += 1
+                max_end = e
+        return count
