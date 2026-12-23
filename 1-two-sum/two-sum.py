@@ -1,7 +1,7 @@
 class Solution:
-    def twoSum(self, nums, target):
-        d={}
-        for i,x in enumerate(nums):
-            if target-x in d:
-                return [d[target-x],i]
-            d[x]=i
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        seen = {}
+        for i, x in enumerate(nums):
+            if target - x in seen:
+                return [seen[target - x], i]
+            seen[x] = i
