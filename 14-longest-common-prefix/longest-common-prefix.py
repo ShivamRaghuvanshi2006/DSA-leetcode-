@@ -1,11 +1,9 @@
 class Solution:
-    def longestCommonPrefix(self, strs):
-        if not strs:
-            return ""
+    def longestCommonPrefix(self, strs: list[str]) -> str:
+        if not strs: return ""
         p=strs[0]
         for s in strs[1:]:
             while not s.startswith(p):
                 p=p[:-1]
-                if not p:
-                    return ""
+                if not p: return ""
         return p
