@@ -1,11 +1,9 @@
 class Solution:
-    def isValid(self, s):
+    def isValid(self, s: str) -> bool:
         m={')':'(',']':'[','}':'{'}
-        st=[]
+        stack=[]
         for ch in s:
-            if ch in '([{':
-                st.append(ch)
-            else:
-                if not st or st.pop()!=m[ch]:
-                    return False
-        return not st
+            if ch in m:
+                if not stack or stack.pop()!=m[ch]: return False
+            else: stack.append(ch)
+        return not stack
