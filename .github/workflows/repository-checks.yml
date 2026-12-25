@@ -25,7 +25,7 @@ jobs:
           import subprocess
           import sys
 
-          files = [p for p in subprocess.check_output(["git", "ls-files", "-z").split(b"\0") if p]
+          files = [p for p in subprocess.check_output(["git", "ls-files", "-z"]).split(b"\0") if p]
           if not files:
               sys.exit("Repository has no tracked files.")
 
