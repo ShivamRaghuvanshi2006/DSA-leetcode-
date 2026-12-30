@@ -1,69 +1,55 @@
-# LeetCode Solutions
+# DSA LeetCode Solutions
 
-A personal collection of LeetCode problem solutions, organised into numbered folders by problem ID and title.
+A personal archive of LeetCode solutions, organized into one folder per problem by problem ID and title. It is used to practise data structures and algorithms, revisit approaches, and prepare for technical interviews.
 
-The repository is used to practise data structures and algorithms, record problem-solving approaches, and revisit solutions while preparing for technical interviews.
+## Snapshot
 
-## Languages
+| Metric | Count |
+|---|---:|
+| Problem folders | 771 |
+| Folders with a solution file | 750 |
+| Folders with only a README (no solution yet) | 21 |
+| Solution files | 762 |
+| Python / Java / SQL / C++ / JavaScript files | 604 / 104 / 36 / 14 / 4 |
 
-Solutions currently appear in:
+Exact counts can be reproduced with `python scripts/validate_solutions.py`.
 
-- Python
-- Java
-- C++
-
-The language used depends on the individual problem. Not every problem has a solution in every language.
-
-## Repository structure
-
-Each problem has its own folder:
+## Structure
 
 ```text
 <problem-id>-<problem-name>/
-├── README.md
-└── <solution-file>
+  README.md          # problem statement and examples (imported from LeetCode via LeetSync)
+  <solution-file>    # implementation in Python, Java, SQL, C++, or JavaScript
 ```
 
-For example:
+Example: `1-two-sum/README.md` and `1-two-sum/two-sum.py`.
 
-```text
-100-same-tree/
-├── README.md
-└── same-tree.java
-```
+The language depends on the problem. Some folders currently contain only the problem README; these are reported as warnings by the validator.
 
-The problem-level README contains the problem statement and examples. The source file contains the corresponding implementation.
+## Validate the archive
 
-## Browsing the solutions
-
-1. Find the problem by its LeetCode ID or title.
-2. Open its folder.
-3. Read the problem statement and examples in `README.md`.
-4. Review the implementation file for the language used.
-
-## Running a solution
-
-These files are primarily written in the format expected by LeetCode. Some use LeetCode-provided classes such as `TreeNode` or `ListNode`, so they may need a small driver program and the relevant data structures before they can run as standalone files.
-
-For a local Java solution:
+No third-party packages are needed; Python 3.8+ is enough.
 
 ```bash
-javac Solution.java
-java Solution
+python scripts/validate_solutions.py
+python scripts/validate_solutions.py --strict   # also fail on folders without a solution
+python -m unittest discover -s tests -v
 ```
 
-For a standalone Python solution:
+The validator checks folder naming, duplicate problem IDs, README presence, non-empty solution files, unexpected nested folders, and Python syntax. GitHub Actions runs it with the unit tests on every push and pull request.
+
+## Running solutions
+
+Files are written in LeetCode's expected format. Many rely on LeetCode-provided types such as `TreeNode` or `ListNode` and are not standalone programs. To run one locally, add a small driver and the required type definitions, or paste the solution into the corresponding LeetCode problem.
 
 ```bash
-python solution.py
+python 1-two-sum/two-sum.py   # only works if that file has a local driver
 ```
-
-Use the actual filename in the selected problem folder. C++ solutions require a C++17-compatible compiler unless the individual solution specifies otherwise.
 
 ## Contributing
 
-This is a personal practice repository. Suggestions that improve correctness, readability, edge-case coverage, or explanations are welcome. When suggesting a correction, include the problem ID and a test case that demonstrates the issue.
+This is a personal practice archive, but corrections to a solution are welcome. Open an issue or pull request that names the problem and explains the failing case.
 
-## Scope
+## License
 
-A solution in this repository is a learning record, not a claim that every implementation is optimal. Complexity and edge cases should be checked against the individual problem before relying on a solution.
+MIT License. See [LICENSE](LICENSE) for details.
