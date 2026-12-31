@@ -3,6 +3,8 @@ class Solution:
         x=n
         while True:
             p=1
-            for ch in str(x): p*=int(ch)
-            if p%t==0: return x
+            for ch in str(x):
+                p*=int(ch)
+            if p%t==0:
+                return x
             x+=1
