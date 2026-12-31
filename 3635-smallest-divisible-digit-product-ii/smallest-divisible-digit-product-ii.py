@@ -1,77 +1,90 @@
 class Solution:
     def smallestNumber(self, num: str, t: int) -> str:
-        need = [0,0,0,0]
-        tt = t
-        for idx,p in enumerate([2,3,5,7]):
-            while tt % p == 0:
-                tt //= p; need[idx] += 1
-        if tt != 1:
-            return "-1"
-        A,B,C,D = need
-        L = len(num)
-        digits = [ord(ch)-48 for ch in num]
-        EXP = [(0,0,0,0),(0,0,0,0),(1,0,0,0),(0,1,0,0),(2,0,0,0),(0,0,1,0),(1,1,0,0),(0,0,0,1),(3,0,0,0),(0,2,0,0)]
-        opts = [(1,0),(0,1),(2,0),(1,1),(3,0),(0,2)]
-        f = [[0]*(B+1) for _ in range(A+1)]
+        req=[]
+        tmp=t
+        for p in (2,3,5,7):
+            c=0
+            while tmp%p==0:
+                tmp//=p; c+=1
+            req.append(c)
+        if tmp!=1:
+            return '-1'
+        E2,E3,E5,E7=req
+        EXP=[(0,0,0,0),(1,0,0,0),(0,1,0,0),(2,0,0,0),(0,0,1,0),(1,1,0,0),(0,0,0,1),(3,0,0,0),(0,2,0,0)]
+        A=E2+3; B=E3+2
+        INF=10**9
+        exact=[[INF]*(B+1) for _ in range(A+1)]
+        exact[0][0]=0
+        moves=[(1,0),(0,1),(2,0),(1,1),(3,0),(0,2)]
         for a in range(A+1):
             for b in range(B+1):
-                if a==0 and b==0: continue
-                best = 10**9
-                for da,db in opts:
-                    pa = a-da if a-da>0 else 0
-                    pb = b-db if b-db>0 else 0
-                    if pa==a and pb==b: continue
-                    v = f[pa][pb]+1
-                    if v < best: best = v
-                f[a][b] = best
-        def feasible(na,nb,nc,nd,rem):
-            if na<0: na=0
-            if nb<0: nb=0
-            if nc<0: nc=0
-            if nd<0: nd=0
-            return nc+nd+f[na][nb] <= rem
-        def build_suffix(suf_len, na,nb,nc,nd):
-            out=[]
-            for pos in range(suf_len):
-                rem_after = suf_len-pos-1
-                for d in range(1,10):
-                    e=EXP[d]
-                    na2 = na-e[0] if na>e[0] else 0
-                    nb2 = nb-e[1] if nb>e[1] else 0
-                    nc2 = nc-e[2] if nc>e[2] else 0
-                    nd2 = nd-e[3] if nd>e[3] else 0
-                    if feasible(na2,nb2,nc2,nd2,rem_after):
-                        out.append(chr(48+d)); na,nb,nc,nd = na2,nb2,nc2,nd2; break
-                else:
+                cur=exact[a][b]
+                if cur>=INF: continue
+                for da,db in moves:
+                    na=a+da; nb=b+db
+                    if na<=A and nb<=B and exact[na][nb]>cur+1:
+                        exact[na][nb]=cur+1
+        best=[[INF]*(B+2) for _ in range(A+2)]
+        for a in range(A,-1,-1):
+            for b in range(B,-1,-1):
+                v=exact[a][b]
+                if best[a+1][b]<v: v=best[a+1][b]
+                if best[a][b+1]<v: v=best[a][b+1]
+                best[a][b]=v
+        def min_digits(r):
+            a,b,c,d=r
+            if a>E2: a=E2
+            if b>E3: b=E3
+            return c+d+best[a][b]
+        def sub_req(r,exp):
+            return (max(0,r[0]-exp[0]),max(0,r[1]-exp[1]),max(0,r[2]-exp[2]),max(0,r[3]-exp[3]))
+        def is_zero(r):
+            return r[0]==0 and r[1]==0 and r[2]==0 and r[3]==0
+        def build_suffix(S,r):
+            parts=[]
+            while S>0 and not is_zero(r):
+                md=min_digits(r)
+                if S>md:
+                    k=S-md
+                    parts.append('1'*k); S-=k; continue
+                chosen=None
+                for dg in range(1,10):
+                    r2=sub_req(r,EXP[dg-1])
+                    if min_digits(r2)<=S-1:
+                        chosen=dg; r=r2; break
+                if chosen is None:
                     return None
-            return ''.join(out)
-        pref = [(0,0,0,0)]
-        first_zero = L
-        s2=s3=s5=s7=0
-        for i,d in enumerate(digits):
-            if d==0 and first_zero==L: first_zero=i
-            e=EXP[d]; s2+=e[0]; s3+=e[1]; s5+=e[2]; s7+=e[3]
-            pref.append((s2,s3,s5,s7))
-        if first_zero==L and s2>=A and s3>=B and s5>=C and s7>=D:
+                parts.append(str(chosen)); S-=1
+            if S>0:
+                parts.append('1'*S)
+            return ''.join(parts)
+        n=len(num)
+        digits=[ord(ch)-48 for ch in num]
+        pref=[(0,0,0,0)]*(n+1)
+        prefz=[0]*(n+1)
+        cur=(0,0,0,0); z=0
+        for i,dg in enumerate(digits):
+            if dg==0:
+                z+=1
+            else:
+                e=EXP[dg-1]
+                cur=(min(E2,cur[0]+e[0]),min(E3,cur[1]+e[1]),min(E5,cur[2]+e[2]),min(E7,cur[3]+e[3]))
+            pref[i+1]=cur; prefz[i+1]=z
+        if prefz[n]==0 and is_zero(sub_req(tuple(req),pref[n])):
             return num
-        for p in range(min(L-1, first_zero), -1, -1):
-            pa,pb,pc,pd = pref[p]
-            start_d = digits[p]+1
-            if start_d < 1: start_d = 1
-            for d in range(start_d,10):
-                e=EXP[d]
-                na = A-pa-e[0]; nb = B-pb-e[1]; nc = C-pc-e[2]; nd = D-pd-e[3]
-                if na<0: na=0
-                if nb<0: nb=0
-                if nc<0: nc=0
-                if nd<0: nd=0
-                rem = L-p-1
-                if feasible(na,nb,nc,nd,rem):
-                    suf = build_suffix(rem,na,nb,nc,nd)
+        for i in range(n-1,-1,-1):
+            if prefz[i]>0:
+                continue
+            S=n-i-1
+            base=pref[i]
+            start=max(digits[i]+1,1)
+            for dg in range(start,10):
+                r0=sub_req(tuple(req),base)
+                r=sub_req(r0,EXP[dg-1])
+                if min_digits(r)<=S:
+                    suf=build_suffix(S,r)
                     if suf is not None:
-                        return num[:p] + chr(48+d) + suf
-        N = L+1
-        while not feasible(A,B,C,D,N):
-            N += 1
-        suf = build_suffix(N,A,B,C,D)
-        return suf if suf is not None else "-1"
+                        return num[:i]+str(dg)+suf
+        L0=max(n+1,min_digits(tuple(req)))
+        suf=build_suffix(L0,tuple(req))
+        return suf if suf is not None else '-1'
