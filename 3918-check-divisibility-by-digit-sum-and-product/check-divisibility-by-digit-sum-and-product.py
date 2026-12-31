@@ -1,5 +1,6 @@
 class Solution:
     def checkDivisibility(self, n: int) -> bool:
-        s=str(n); ds=sum(int(c) for c in s); prod=1
-        for c in s: prod*=int(c)
-        return n%(ds+prod)==0
+        s=0; p=1
+        for ch in str(n):
+            d=int(ch); s+=d; p*=d
+        return n%(s+p)==0
